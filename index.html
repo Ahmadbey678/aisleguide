@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AisleGuide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>AisleGuide</h1>
+  <p>Plans a picking route through a warehouse with A* search, then turns it into spoken, turn-by-turn directions for a worker who can't see the aisles, or for a robot. Click any floor cell to drop a pallet in the way, and the route is planned again.</p>
+</header>
+
+<main>
+  <section class="top">
+    <div>
+      <canvas id="map" width="750" height="450" aria-label="Warehouse map"></canvas>
+      <p class="legend"><span class="sw dock"></span>Dock <span class="sw item"></span>Item <span class="sw pallet"></span>Pallet (blocked) <span class="sw path"></span>Route <span class="sw me"></span>Walker</p>
+    </div>
+    <div class="panel">
+      <h2>Pick list</h2>
+      <div class="items" id="items"></div>
+      <div class="row">
+        <button id="planBtn">Plan route</button>
+        <button id="clearBtn" class="ghost">Clear pallets</button>
+      </div>
+      <div class="stats" id="stats">Choose items, then plan the route.</div>
+    </div>
+  </section>
+
+  <section class="dirs">
+    <h2>Directions</h2>
+    <div class="row">
+      <button id="nextBtn" disabled>Speak next step</button>
+      <button id="allBtn" class="ghost" disabled>Read all</button>
+      <button id="resetBtn" class="ghost" disabled>Start again</button>
+      <label class="check"><input type="checkbox" id="voiceChk" checked> Speak aloud</label>
+    </div>
+    <ol id="steps"></ol>
+  </section>
+
+  <section class="limits">
+    <h2>Limits</h2>
+    <ul>
+      <li>The map is known in advance. A real system has to sense obstacles and know where the walker is (localization). Here, both are given.</li>
+      <li>The pick order is greedy (nearest item next). It's fast, but not always the shortest total route.</li>
+      <li>"Steps" are grid cells, not real distances, and the directions have never been tested with a vision-impaired person.</li>
+    </ul>
+  </section>
+</main>
+
+<script src="planner.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

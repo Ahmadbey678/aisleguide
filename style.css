@@ -1,0 +1,30 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #F7F8FB; color: #1B2A4A; }
+header, main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+h1 { margin: 8px 0 4px; font-size: 32px; }
+h2 { font-size: 22px; margin: 0 0 10px; }
+header p { margin: 0; color: #4A5568; max-width: 75ch; }
+.top { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 800px) { .top { grid-template-columns: 1fr; } }
+canvas { width: 100%; height: auto; background: #fff; border: 2px solid #D7DCE6; border-radius: 12px; display: block; cursor: pointer; }
+.legend { font-size: 14px; color: #4A5568; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 4px; vertical-align: -2px; }
+.sw.dock { background: #1B2A4A; } .sw.item { background: #B8860B; } .sw.pallet { background: #B42318; }
+.sw.path { background: #3B82F6; } .sw.me { background: #16A34A; border-radius: 50%; }
+.panel, .dirs, .limits { background: #fff; border: 2px solid #D7DCE6; border-radius: 12px; padding: 16px; }
+.dirs, .limits { margin-top: 20px; }
+.items { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-bottom: 14px; }
+.items label, .check { display: flex; gap: 8px; align-items: center; min-height: 36px; }
+.items input, .check input { width: 20px; height: 20px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+button { font: 600 16px system-ui, sans-serif; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 0; background: #1B2A4A; color: #fff; cursor: pointer; }
+button.ghost { background: transparent; color: #1B2A4A; border: 2px solid #1B2A4A; }
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible, input:focus-visible { outline: 3px solid #B8860B; outline-offset: 2px; }
+.stats { margin-top: 14px; font-size: 15px; color: #4A5568; }
+.stats b { color: #1B2A4A; }
+ol { padding-left: 28px; }
+ol li { padding: 4px 6px; border-radius: 6px; }
+ol li.done { color: #94A3B8; }
+ol li.now { background: #FFF4D6; font-weight: 600; }
+.limits ul { padding-left: 20px; color: #4A5568; margin: 0; }
